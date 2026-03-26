@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Rivals Official Combiner</title>
+    <style>
+        body { background-color: #050505; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .header { margin-bottom: 20px; text-transform: uppercase; color: #ff3e3e; text-shadow: 0 0 10px rgba(255, 62, 62, 0.5); }
+        .combiner-container { display: flex; align-items: center; gap: 15px; background: #111; padding: 30px; border-radius: 15px; border: 1px solid #333; }
+        .weapon-slot { width: 160px; height: 160px; background: #000; border: 2px solid #444; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        select { margin-top: 10px; background: #222; color: white; border: 1px solid #444; width: 90%; padding: 5px; cursor: pointer; }
+        .combine-btn { margin-top: 25px; padding: 15px 40px; font-weight: bold; background: #ff3e3e; color: white; border: none; border-radius: 5px; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
+        .combine-btn:hover { background: #ff5252; transform: scale(1.05); }
+        #result-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+        .result-card { background: #1a1a1a; padding: 40px; border-radius: 20px; border: 3px solid #ff3e3e; text-align: center; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+    <h1 class="header">Rivals Weapon Fusion</h1>
+
+    <div class="combiner-container">
+        <div class="weapon-slot">
+            <div style="font-size: 40px;">🔫</div>
+            <select id="w1">
+                <optgroup label="Primary">
+                    <option value="Assault Rifle">Assault Rifle</option>
+                    <option value="Sniper">Sniper</option>
+                    <option value="Shotgun">Shotgun</option>
+                    <option value="Minigun">Minigun</option>
+                    <option value="Paintball Gun">Paintball Gun</option>
+                    <option value="Flamethrower">Flamethrower</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Burst Rifle">Burst Rifle</option>
+                    <option value="Crossbow">Crossbow</option>
+                    <option value="Energy Rifle">Energy Rifle</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div style="font-size: 30px; color: #555;">+</div>
+
+        <div class="weapon-slot">
+            <div style="font-size: 40px;">⚙️</div>
+            <select id="w2">
+                <optgroup label="Secondary">
+                    <option value="Revolver">Revolver</option>
+                    <option value="Uzi">Uzi</option>
+                    <option value="Shorty">Shorty</option>
+                    <option value="Exogun">Exogun</option>
+                    <option value="Energy Pistols">Energy Pistols</option>
+                    <option value="Handgun">Handgun</option>
+                    <option value="Spray">Spray</option>
+                </optgroup>
+            </select>
+        </div>
+    </div>
+
+    <button class="combine-btn" onclick="combine()">Fusionera Vapen</button>
+
+    <div id="result-overlay" onclick="this.style.display='none'">
+        <div class="result-card">
+            <h2 style="color: #888; margin: 0;">RESULTAT:</h2>
+            <h1 id="res-name" style="font-size: 2.5em; color: #ff3e3e; margin: 10px 0;">VAPEN</h1>
+            <p id="res-desc" style="color: #bbb; line-height: 1.5;"></p>
+            <p style="font-size: 0.8em; color: #444; margin-top: 20px;">Klicka för att stänga</p>
+        </div>
+    </div>
+
+    <script>
+        function combine() {
+            const v1 = document.getElementById('w1').value;
+            const v2 = document.getElementById('w2').value;
+            const overlay = document.getElementById('result-overlay');
+            
+            let finalWeapon = "";
+            let description = "";
+
+            // Logik för att kombinera till befintliga top-tier vapen
+            if (v1 === "Assault Rifle" && v2 === "Spray") {
+                finalWeapon = "PAINTBALL GUN";
+                description = "En uppgraderad Assault Rifle som kan blinda fiender vid huvudskott!";
+            } else if (v1 === "Sniper" && v2 === "Revolver") {
+                finalWeapon = "ENERGY RIFLE";
+                description = "Kombinerar precisionen från Sniper med snabbheten hos en Revolver.";
+            } else if (v1 === "Shotgun" && v2 === "Shorty") {
+                finalWeapon = "DISTORTION";
+                description = "Det ultimata närstridsvapnet för kartor som Backrooms.";
+            } else if (v1 === "Minigun" && v2 === "Exogun") {
+                finalWeapon = "PERMAFROST";
+                description = "Fryser fiender på plats medan du skjuter dem med hög eldshastighet.";
+            } else {
+                finalWeapon = v1;
+                description = "Dessa vapen skapar en perfekt loadout för Ranked-matcher!";
+            }
+
+            document.getElementById('res-name').innerText = finalWeapon;
+            document.getElementById('res-desc').innerText = description;
+            overlay.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
